@@ -6,19 +6,19 @@
 
 export const WEDDING = {
   groom: {
-    name: 'Akil',
-    parents: 'Son of Mr. Randima & Mrs. Dammika',
+    name: 'Arunoth',
+    parents: 'Son of Mr. Chamara & Mrs. Ishara',
   },
   bride: {
-    name: 'Sanjana',
-    parents: 'Daughter of Mr. Sudath & Mrs. Anoma',
+    name: 'Gagani',
+    parents: 'Daughter of Mr. Mahesh & Mrs. Gayani',
   },
 
   // Used by the countdown timer (YYYY-MM-DDTHH:MM:SS, 24-hour local time)
-  dateISO: '2026-12-10T09:17:00',
+  dateISO: '2027-03-05T09:17:00',
   // How the date is written on the page
-  dateText: 'December 10, 2026',
-  monthYearText: 'December 2026',
+  dateText: 'March 5, 2027',
+  monthYearText: 'March 2027',
 
   // Shown on the first screen (intro video), under the names and date
   introTime: 'Poruwa Ceremony • 9:17 AM',
