@@ -162,7 +162,8 @@ function Hero() {
           </motion.div>
 
           <motion.p {...fade(1.1)} className="mt-5 max-w-[16rem] text-[9px] sm:text-[10px] uppercase tracking-[0.3em] leading-relaxed text-sakura-plum/90 font-sans">
-            {WEDDING.venue.name} · {WEDDING.venue.city}
+            {WEDDING.venue.name}<br />
+            {WEDDING.venue.hall} · {WEDDING.venue.city}
           </motion.p>
 
 
