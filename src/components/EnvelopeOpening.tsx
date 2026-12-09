@@ -450,9 +450,9 @@ export function EnvelopeOpening({
               </div>
 
               <h1 className="text-names">
-                Arunoth
+                Heshan
                 <span className="text-ampersand">&</span>
-                Gagani
+                Theresha
               </h1>
 
               <div className="divider">

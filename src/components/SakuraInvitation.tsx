@@ -10,7 +10,7 @@ const IMG = {
   frame: '/sakura/frame.jpg',
   bloomsBg: '/sakura/blooms-bg.jpg',
   flower: '/sakura/flower.png',
-  heroBg: '/sakura/hero-bg.jpg',
+  heroBg: '/sakura/blooms-bg.jpg',
 };
 
 export const SAKURA_IMAGE_URLS = Object.values(IMG);
@@ -91,7 +91,7 @@ function FallingSakura() {
 
 /* --------------------------------------------------------------- sections */
 
-function Hero({ inviteeName }: { inviteeName: string }) {
+function Hero() {
   const d = new Date(WEDDING.dateISO);
   const weekday = d.toLocaleDateString('en-US', { weekday: 'long' });
   const month = d.toLocaleDateString('en-US', { month: 'long' });
@@ -165,11 +165,6 @@ function Hero({ inviteeName }: { inviteeName: string }) {
             {WEDDING.venue.name} · {WEDDING.venue.city}
           </motion.p>
 
-          {inviteeName && (
-            <motion.p {...fade(1.3)} className="mt-4 font-serif italic text-base sm:text-lg text-sakura-plum">
-              Dear <span className="not-italic font-semibold text-sakura-rose">{inviteeName}</span>, you are cordially invited
-            </motion.p>
-          )}
 
           <div className="flex-[3]" />
         </div>
@@ -182,6 +177,25 @@ function Hero({ inviteeName }: { inviteeName: string }) {
       >
         <span className="text-[9px] uppercase tracking-[0.4em] font-sans">Scroll</span>
         <ChevronDown className="w-4 h-4" />
+      </motion.div>
+    </section>
+  );
+}
+
+function Invitee({ name }: { name: string }) {
+  return (
+    <section className="relative py-20 sm:py-24 px-6 bg-white overflow-hidden">
+      <Flower className="absolute -top-6 -right-8 w-28 opacity-25 -rotate-12" />
+      <Flower className="absolute -bottom-8 -left-6 w-32 opacity-20 rotate-12" />
+
+      <motion.div {...reveal} className="relative max-w-2xl mx-auto text-center text-sakura-plum">
+        <SectionLabel>You Are Invited</SectionLabel>
+        <p className="font-serif italic text-lg sm:text-xl">We cordially invite</p>
+        <p className="my-3 px-2 font-display text-5xl sm:text-7xl leading-tight text-sakura-deep break-words">
+          {name}
+        </p>
+        <span className="mx-auto mb-3 block h-px w-32 bg-gradient-to-r from-transparent via-sakura-deep/60 to-transparent" />
+        <p className="font-serif italic text-lg sm:text-xl">to celebrate our special day with us.</p>
       </motion.div>
     </section>
   );
@@ -308,33 +322,42 @@ function CountdownSection({ target }: { target: Date }) {
 function Venue() {
   return (
     <section className="relative py-24 sm:py-32 px-6 bg-sakura-ivory overflow-hidden">
-      <motion.div {...reveal} className="text-center mb-12">
+      <motion.div {...reveal} className="text-center mb-10">
         <SectionLabel>The Venue</SectionLabel>
-        <h2 className="font-display text-5xl sm:text-6xl text-sakura-deep">Where Love Blooms</h2>
+        <h2 className="font-serif text-4xl sm:text-5xl text-sakura-plum font-semibold leading-tight">{WEDDING.venue.name}</h2>
+        <p className="mt-3 font-sans uppercase tracking-[0.35em] text-[10px] sm:text-[11px] text-sakura-deep font-semibold">
+          {WEDDING.venue.hall} · {WEDDING.venue.city}
+        </p>
       </motion.div>
 
       <motion.div
         {...reveal}
         className="max-w-4xl mx-auto rounded-[2rem] overflow-hidden bg-white shadow-[0_25px_60px_rgba(184,92,116,0.15)] border border-sakura-pink/50 grid md:grid-cols-2"
       >
-        <div className="relative aspect-[4/3] md:aspect-auto">
-          <img src={WEDDING.venue.imageUrl} alt={WEDDING.venue.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="bg-sakura-ivory">
+          <img src={WEDDING.venue.imageUrl} alt={WEDDING.venue.name} loading="lazy" className="block w-full h-auto" />
         </div>
-        <div className="relative p-8 sm:p-12 text-center md:text-left flex flex-col justify-center">
-          <Flower className="absolute top-4 right-4 w-10 opacity-70" />
-          <p className="uppercase tracking-[0.35em] text-[10px] text-sakura-deep font-semibold font-sans mb-3">{WEDDING.venue.hall}</p>
-          <h3 className="font-serif text-3xl sm:text-4xl text-sakura-plum font-semibold leading-tight">{WEDDING.venue.name}</h3>
-          <p className="font-sans uppercase tracking-[0.3em] text-[10px] text-sakura-plum/60 mt-2">{WEDDING.venue.city}</p>
-          <p className="font-serif italic text-lg text-sakura-plum/80 mt-6 leading-relaxed">{WEDDING.venue.quote}</p>
-          <a
-            href={WEDDING.venue.mapUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 self-center md:self-start inline-flex items-center gap-2 rounded-full bg-sakura-deep text-white px-7 py-3 text-xs uppercase tracking-[0.25em] font-sans shadow-lg shadow-sakura-deep/25 hover:bg-sakura-plum transition-colors"
-          >
-            <Navigation className="w-4 h-4" /> Open in Maps
-          </a>
+        <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[360px] bg-sakura-ivory">
+          <iframe
+            title={`Map of ${WEDDING.venue.name}, ${WEDDING.venue.city}`}
+            src={`https://www.google.com/maps?q=${encodeURIComponent(`${WEDDING.venue.name}, ${WEDDING.venue.city}`)}&output=embed`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+            className="absolute inset-0 w-full h-full border-0"
+          />
         </div>
+      </motion.div>
+
+      <motion.div {...reveal} className="mt-10 flex justify-center">
+        <a
+          href={WEDDING.venue.mapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-sakura-deep text-white px-8 py-3.5 text-xs uppercase tracking-[0.25em] font-sans shadow-lg shadow-sakura-deep/25 hover:bg-sakura-plum transition-colors"
+        >
+          <Navigation className="w-4 h-4" /> View Location
+        </a>
       </motion.div>
     </section>
   );
@@ -437,6 +460,25 @@ function Wishes({ inviteeName, eventParam }: { inviteeName: string; eventParam: 
 
   useEffect(() => setName(inviteeName), [inviteeName]);
 
+  // Load wishes already saved in the Google Sheet
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${WEDDING.formsScriptUrl}?action=wishes`)
+      .then((r) => r.json())
+      .then((data: { ok?: boolean; wishes?: { name: string; message: string; time: string }[] }) => {
+        if (cancelled || !data?.ok || !Array.isArray(data.wishes)) return;
+        const saved = data.wishes.map((w, i) => ({ id: `${w.time}-${i}`, name: w.name, message: w.message }));
+        // Keep any wish sent from this page before the list arrived
+        setWishes((current) => [...current, ...saved.filter((s) => !current.some((c) => c.name === s.name && c.message === s.message))]);
+      })
+      .catch(() => {
+        /* list is optional; the form still works */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !message.trim()) return;
@@ -536,7 +578,8 @@ export function SakuraInvitation({ active, eventParam, fullInviteeName, weddingD
       </button>
 
       <FallingSakura />
-      <Hero inviteeName={fullInviteeName} />
+      <Hero />
+      {fullInviteeName && <Invitee name={fullInviteeName} />}
       <Couple />
       <Details />
       <CountdownSection target={weddingDate} />

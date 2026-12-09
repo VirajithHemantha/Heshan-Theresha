@@ -6,9 +6,10 @@ import { IntroVideo } from './components/IntroVideo';
 import { SakuraInvitation, SAKURA_IMAGE_URLS } from './components/SakuraInvitation';
 import { Admin } from './components/Admin';
 import { preloadImages } from './utils/preloadImages';
+import { readInviteeFromLocation } from './utils/guest';
 import { WEDDING, COUPLE_NAMES } from './config/wedding';
 
-const isAdminRoute = () => window.location.pathname === '/admin';
+const isAdminRoute = () => window.location.pathname.replace(/\/+$/, '') === '/admin';
 
 export default function App() {
   const [showInvitation, setShowInvitation] = useState(false);
@@ -17,11 +18,9 @@ export default function App() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const params = new URLSearchParams(window.location.search);
-  const titleParam = params.get('title') || '';
-  const nameParam = params.get('name') || '';
   const eventParam = params.get('event') || 'both';
 
-  const fullInviteeName = `${titleParam} ${nameParam}`.trim();
+  const fullInviteeName = readInviteeFromLocation();
 
   let eventLabel = 'Our Wedding Celebration';
 

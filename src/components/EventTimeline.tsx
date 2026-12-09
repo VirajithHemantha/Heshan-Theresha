@@ -17,7 +17,7 @@ const events = [
     color: 'from-blue-500 to-blue-600'
   },
   {
-    time: 'March 5, 7.00 PM',
+    time: 'February 18, 7.00 PM',
     title: 'Homecoming Function',
     description: 'Evening celebration and dinner at Jetwing Blue, Negombo.',
     icon: Utensils,

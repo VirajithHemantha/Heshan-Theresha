@@ -6,36 +6,36 @@
 
 export const WEDDING = {
   groom: {
-    name: 'Arunoth',
-    parents: 'Son of Mr. Chamara & Mrs. Ishara',
+    name: 'Heshan',
+    parents: 'Son of Mr. P.R. Gamage & Mrs. C.M. Liyanagama',
   },
   bride: {
-    name: 'Gagani',
-    parents: 'Daughter of Mr. Mahesh & Mrs. Gayani',
+    name: 'Theresha',
+    parents: 'Daughter of Mr. A. Ruwan Pathiranage & Mrs. R. Amarasinghe',
   },
 
   // Used by the countdown timer (YYYY-MM-DDTHH:MM:SS, 24-hour local time)
-  dateISO: '2027-03-05T09:17:00',
+  dateISO: '2027-02-18T10:10:00',
   // How the date is written on the page
-  dateText: 'March 5, 2027',
-  monthYearText: 'March 2027',
+  dateText: 'February 18, 2027',
+  monthYearText: 'February 2027',
 
   // Shown on the first screen (intro video), under the names and date
-  introTime: 'Poruwa Ceremony • 9:17 AM',
+  introTime: 'Poruwa Ceremony • 10:10 AM',
 
   venue: {
-    name: 'Cinnamon Life at City of Dreams',
-    hall: 'Cumulus Ballroom Hall',
-    city: 'Colombo',
+    name: 'Hotel Green Court',
+    hall: 'Grand Ballroom',
+    city: 'Homagama',
     quote: '"A beautiful and sacred place where we will unite and celebrate our love with joy."',
-    mapUrl: 'https://maps.app.goo.gl/bqYUw6SnqUYfkERL8',
-    imageUrl: 'https://d18slle4wlf9ku.cloudfront.net/www.cinnamonhotels.com-1754953340/cms/imagepool/68fee5fb1582c.png',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Green+Court+Homagama',
+    imageUrl: '/Dusk at the Grand Hotel Entrance.png',
   },
 
   // Times listed in the ceremony section (add, remove or reorder freely)
   schedule: [
     { label: 'Reception', time: '9:30 AM' },
-    { label: 'Poruwa Ceremony', time: '9:17 AM' },
+    { label: 'Poruwa Ceremony', time: '10:10 AM' },
     { label: 'Departure', time: '3:30 PM' },
   ],
 
@@ -46,7 +46,8 @@ export const WEDDING = {
   music: '/WhatsApp Video 2026-09-06 at 15 (mp3cut.net).mp3',
 
   // Google Apps Script web app URL that saves RSVPs and wishes
-  formsScriptUrl: 'https://script.google.com/macros/s/AKfycbzWYC3LHwVZUsUowuUDHqLGE2iUVw9KIVrXc7TVQ7L0hS-OFv9q9JYdAtJO6ynmMaPQ/exec',
+  // (deployed from google-apps-script/code.gs, see google-apps-script/SETUP.md)
+  formsScriptUrl: 'https://script.google.com/macros/s/AKfycby8dvwV_xho7XUQxac4F4LKL5Tvmj89JrIAdjgWRMpnrlTIcpDUerTpNVBMX7TibWCMZA/exec',
 };
 
 export const COUPLE_NAMES = `${WEDDING.groom.name} & ${WEDDING.bride.name}`;

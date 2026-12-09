@@ -10,7 +10,7 @@ export function CountdownTimer() {
   }>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
-    const targetDate = new Date('2027-03-05T09:17:00').getTime();
+    const targetDate = new Date('2027-02-18T10:10:00').getTime();
 
     const interval = setInterval(() => {
       const now = new Date().getTime();
