@@ -155,7 +155,7 @@ function Hero() {
             <span className="w-20 sm:w-24 border-y border-sakura-plum/40 py-1.5 text-[9px] sm:text-[10px] uppercase tracking-[0.25em] font-sans">{weekday}</span>
             <span className="flex flex-col items-center leading-none">
               <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.35em] font-sans">{month}</span>
-              <span className="font-serif text-5xl text-sakura-rose my-1">{d.getDate()}</span>
+              <span className="font-playfair lining-nums text-5xl text-sakura-rose my-1">{d.getDate()}</span>
               <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.35em] font-sans">{d.getFullYear()}</span>
             </span>
             <span className="w-20 sm:w-24 border-y border-sakura-plum/40 py-1.5 text-[9px] sm:text-[10px] uppercase tracking-[0.25em] font-sans">At {time}</span>
@@ -257,7 +257,7 @@ function Details() {
           <span className="block h-px w-16 bg-sakura-deep/30 my-4" />
 
           <Calendar className="w-5 h-5 text-sakura-deep mb-2" />
-          <p className="font-serif text-xl sm:text-2xl text-sakura-plum font-semibold">{WEDDING.dateText}</p>
+          <p className="font-playfair lining-nums text-xl sm:text-2xl text-sakura-plum font-semibold">{WEDDING.dateText}</p>
 
           <MapPin className="w-5 h-5 text-sakura-deep mt-6 mb-2" />
           <p className="font-serif text-lg sm:text-xl text-sakura-plum font-semibold leading-snug">{WEDDING.venue.name}</p>
@@ -270,7 +270,7 @@ function Details() {
               <li key={s.label} className="flex items-baseline gap-2 font-serif text-base sm:text-lg text-sakura-plum">
                 <span className="text-left">{s.label}</span>
                 <span className="flex-1 border-b border-dotted border-sakura-deep/30 translate-y-[-4px]" />
-                <span className="font-semibold whitespace-nowrap">{s.time}</span>
+                <span className="font-playfair lining-nums font-semibold whitespace-nowrap">{s.time}</span>
               </li>
             ))}
           </ul>
@@ -310,7 +310,7 @@ function CountdownSection({ target }: { target: Date }) {
         <div className="grid grid-cols-4 gap-2 sm:gap-5 max-w-xl mx-auto">
           {Object.entries(left).map(([label, value]) => (
             <div key={label} className="rounded-2xl sm:rounded-3xl bg-white/70 backdrop-blur-md border border-white shadow-[0_10px_30px_rgba(184,92,116,0.15)] py-4 sm:py-6">
-              <p className="font-serif text-3xl sm:text-5xl text-sakura-deep tabular-nums">{String(value).padStart(2, '0')}</p>
+              <p className="font-playfair text-3xl sm:text-5xl text-sakura-deep lining-nums tabular-nums">{String(value).padStart(2, '0')}</p>
               <p className="uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[8px] sm:text-[10px] text-sakura-plum font-sans mt-1">{label}</p>
             </div>
           ))}
