@@ -447,38 +447,13 @@ function Rsvp({ inviteeName, eventParam }: { inviteeName: string; eventParam: st
   );
 }
 
-interface Wish {
-  id: string;
-  name: string;
-  message: string;
-}
-
+// Wishes are only saved to the Google Sheet; they are not shown on the page.
 function Wishes({ inviteeName, eventParam }: { inviteeName: string; eventParam: string }) {
   const [name, setName] = useState(inviteeName);
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
-  const [wishes, setWishes] = useState<Wish[]>([]);
 
   useEffect(() => setName(inviteeName), [inviteeName]);
-
-  // Load wishes already saved in the Google Sheet
-  useEffect(() => {
-    let cancelled = false;
-    fetch(`${WEDDING.formsScriptUrl}?action=wishes`)
-      .then((r) => r.json())
-      .then((data: { ok?: boolean; wishes?: { name: string; message: string; time: string }[] }) => {
-        if (cancelled || !data?.ok || !Array.isArray(data.wishes)) return;
-        const saved = data.wishes.map((w, i) => ({ id: `${w.time}-${i}`, name: w.name, message: w.message }));
-        // Keep any wish sent from this page before the list arrived
-        setWishes((current) => [...current, ...saved.filter((s) => !current.some((c) => c.name === s.name && c.message === s.message))]);
-      })
-      .catch(() => {
-        /* list is optional; the form still works */
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -486,9 +461,8 @@ function Wishes({ inviteeName, eventParam }: { inviteeName: string; eventParam: 
     setSending(true);
     try {
       await postToSheet({ sheet: 'WISH', name: name.trim(), message: message.trim(), event: eventParam });
-      setWishes((w) => [{ id: String(Date.now()), name: name.trim(), message: message.trim() }, ...w]);
       setMessage('');
-      toast.success('Your blessing has been shared!');
+      toast.success('Your blessing has been sent to the couple!');
     } catch {
       toast.error('Could not send your wishes. Please try again.');
     } finally {
@@ -516,23 +490,6 @@ function Wishes({ inviteeName, eventParam }: { inviteeName: string; eventParam: 
           Send Blessing
         </button>
       </motion.form>
-
-      <div className="max-w-lg mx-auto mt-10 space-y-4">
-        <AnimatePresence initial={false}>
-          {wishes.map((w) => (
-            <motion.div
-              key={w.id}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="relative rounded-3xl bg-white border border-sakura-pink/60 px-6 py-5 shadow-sm"
-            >
-              <Flower className="absolute -top-3 -left-3 w-8" />
-              <p className="font-serif italic text-lg text-sakura-plum leading-relaxed">“{w.message}”</p>
-              <p className="mt-2 text-[10px] uppercase tracking-[0.3em] text-sakura-deep font-sans">— {w.name}</p>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </div>
     </section>
   );
 }
